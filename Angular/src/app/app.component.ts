@@ -1,6 +1,5 @@
-import { Component, ViewChild, ChangeDetectionStrategy } from '@angular/core';
-import { DxButtonModule } from 'devextreme-angular/ui/button';
-import { DxTreeListComponent, DxTreeListModule } from 'devextreme-angular/ui/tree-list';
+import { Component, viewChild } from '@angular/core';
+import { DxButtonModule, DxTreeListComponent, DxTreeListModule } from 'devextreme-angular';
 import dxTreeList from 'devextreme/ui/tree_list';
 import { Node } from 'devextreme/ui/tree_list';
 import { Employee, employees } from './data';
@@ -11,12 +10,10 @@ type EmployeeNode = Node<Employee, number>;
     selector: 'app-root',
     imports: [DxTreeListModule, DxButtonModule],
     templateUrl: './app.component.html',
-    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrls: ['./app.component.scss'],
 })
 export class AppComponent {
-  @ViewChild(DxTreeListComponent, { static: false })
-  treeList!: DxTreeListComponent;
+  readonly treeList = viewChild.required<DxTreeListComponent>(DxTreeListComponent);
 
   employees = employees;
 
@@ -25,7 +22,7 @@ export class AppComponent {
   selectedText = '';
 
   onButtonClick(): void {
-    const treeList = this.treeList.instance as dxTreeList<Employee, number>;
+    const treeList = this.treeList().instance as dxTreeList<Employee, number>;
     const selectedRowKeys = treeList.getSelectedRowKeys();
     const names = this.getAllSelectedNodes(treeList, selectedRowKeys)
       .map((node) => node.data?.Full_Name)
