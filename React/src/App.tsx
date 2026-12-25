@@ -1,6 +1,6 @@
 import { useCallback, useRef, useState } from 'react';
 import './App.css';
-import 'devextreme/dist/css/dx.material.blue.light.compact.css';
+import 'devextreme/dist/css/dx.fluent-next.blue.light.compact.css';
 import Button from 'devextreme-react/button';
 import TreeList, { Column, Selection } from 'devextreme-react/tree-list';
 import type { TreeListRef, TreeListTypes } from 'devextreme-react/tree-list';
