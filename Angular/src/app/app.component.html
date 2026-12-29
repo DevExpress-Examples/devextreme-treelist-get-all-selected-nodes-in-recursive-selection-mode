@@ -7,16 +7,22 @@
     [showRowLines]="true"
     [expandedRowKeys]="expandedRowKeys"
   >
-    <dxo-selection mode="multiple" [recursive]="true"></dxo-selection>
-    <dxi-column dataField="Full_Name"></dxi-column>
-    <dxi-column dataField="Title" caption="Position"></dxi-column>
-    <dxi-column dataField="City"></dxi-column>
-    <dxi-column dataField="State"></dxi-column>
-    <dxi-column
+    <dxo-tree-list-selection
+      mode="multiple"
+      [recursive]="true"
+    ></dxo-tree-list-selection>
+    <dxi-tree-list-column dataField="Full_Name"></dxi-tree-list-column>
+    <dxi-tree-list-column
+      dataField="Title"
+      caption="Position"
+    ></dxi-tree-list-column>
+    <dxi-tree-list-column dataField="City"></dxi-tree-list-column>
+    <dxi-tree-list-column dataField="State"></dxi-tree-list-column>
+    <dxi-tree-list-column
       dataField="Hire_Date"
       dataType="date"
       [width]="120"
-    ></dxi-column>
+    ></dxi-tree-list-column>
   </dx-tree-list>
   <dx-button
     text="Get all selected keys"
